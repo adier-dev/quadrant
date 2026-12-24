@@ -50,6 +50,8 @@ def main():
     run([jdk/'bin/java.exe', '-cp', tools/'lib/d8.jar', 'com.android.tools.r8.D8', '--min-api', '26',
          '--lib', platform, '--output', dex, *sorted(classes.rglob('*.class'))])
     with zipfile.ZipFile(build/'unsigned.apk', 'a', zipfile.ZIP_DEFLATED) as archive:
+        for name in ('LICENSE', 'NOTICE.md'):
+            archive.write(ROOT/name, 'assets/'+name)
         for file in dex.glob('*.dex'):
             archive.write(file, file.name)
     run([tools/'zipalign.exe', '-f', '4', build/'unsigned.apk', build/'aligned.apk'])

@@ -2,7 +2,7 @@
 
 本地优先的个人任务软件：电脑使用 Python 本地服务器与浏览器，安卓安装版独立离线运行。手机与电脑各自保存数据，只有同一局域网内两端手动操作时才同步，无需云端账号或云数据库。
 
-本仓库公开独立编写的完整应用源码，采用 [MIT License](LICENSE)。来源与许可范围见 [NOTICE](NOTICE.md)。
+本仓库公开独立编写的完整应用源码，采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)。适用范围、历史版本与第三方许可见 [NOTICE](NOTICE.md)。
 
 ## 功能
 
@@ -54,7 +54,7 @@ python tools/build_android.py
 
 生成 `releases/Quadrant-Android.apk`，支持 Android 8.0+，并需要较新的 Android System WebView。首次构建自动生成本机 `android-signing/`，后续更新必须保留同一签名密钥；签名目录和 APK 均被 Git 忽略。更新已有安装时请覆盖安装，卸载会删除手机数据。
 
-仓库仅提供源码；上述 EXE 和 APK 需要自行构建。
+仓库仅提供源码，EXE 和 APK 需要自行构建。安卓构建脚本会将 `LICENSE` 和 `NOTICE.md` 放入 APK 的 `assets/` 目录。
 
 ## 手机与电脑同步
 
